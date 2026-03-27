@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SweetBite — Loja Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brown:   #3B1A08;
+      --caramel: #C2732A;
+      --gold:    #FFD700;
+      --pink:    #FF5FAB;
+      --orange:  #FF8C42;
+      --cream:   #FFF8F0;
+      --white:   #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--brown);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      background: var(--brown);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .nav-logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 24px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .nav-cart {
+      background: var(--pink);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 12px rgba(255,95,171,0.4);
+    }
+    .nav-cart:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,95,171,0.5); }
+    .cart-count {
+      background: var(--gold);
+      color: var(--brown);
+      border-radius: 50%;
+      width: 20px; height: 20px;
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--brown) 0%, #6B3318 50%, var(--caramel) 100%);
+      padding: 60px 24px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 50%, rgba(255,215,0,0.15) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--pink), var(--orange));
+      color: white;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 16px;
+      border-radius: 50px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(40px, 10vw, 80px);
+      color: var(--white);
+      text-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+      line-height: 1;
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      font-size: clamp(15px, 3vw, 20px);
+      color: rgba(255,255,255,0.85);
+      margin-top: 12px;
+      font-weight: 700;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+    .hero-stars {
+      font-size: 20px;
+      margin-top: 16px;
+      animation: fadeUp 0.6s ease 0.3s both;
+      color: var(--gold);
+    }
+
+    /* Bolhas decorativas */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.08;
+      background: var(--gold);
+    }
+    .bubble-1 { width: 200px; height: 200px; top: -60px; left: -60px; }
+    .bubble-2 { width: 120px; height: 120px; bottom: -30px; right: 40px; }
+    .bubble-3 { width: 80px;  height: 80px;  top: 20px; right: 20%; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── PRODUTOS ── */
+    .section-title {
+      text-align: center;
+      padding: 48px 24px 8px;
+    }
+    .section-title h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(26px, 6vw, 40px);
+      color: var(--brown);
+    }
+    .section-title p {
+      color: var(--caramel);
+      font-weight: 700;
+      margin-top: 6px;
+      font-size: 15px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+      padding: 32px 24px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(59,26,8,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: fadeUp 0.6s ease both;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(59,26,8,0.18);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img-choc {
+      background: linear-gradient(135deg, #3B1A08, #6B3318);
+    }
+    .product-img img {
+      width: 85%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3));
+      transition: transform 0.3s;
+    }
+    .product-card:hover .product-img img {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--pink);
+      color: white;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+    }
+    .product-tag.novo { background: var(--pink); }
+    .product-tag.popular { background: var(--orange); }
+    .product-tag.oferta {
+      background: var(--gold);
+      color: var(--brown);
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+    .product-name {
+      font-family: 'Pacifico', cursive;
+      font-size: 20px;
+      color: var(--brown);
+    }
+    .product-desc {
+      font-size: 13px;
+      color: #888;
+      font-weight: 700;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+    .product-price {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--brown);
+    }
+    .product-price span {
+      font-size: 13px;
+      color: #bbb;
+      text-decoration: line-through;
+      margin-left: 6px;
+      font-weight: 700;
+    }
+    .add-btn {
+      background: linear-gradient(135deg, var(--pink), var(--orange));
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 12px rgba(255,95,171,0.35);
+    }
+    .add-btn:hover { transform: scale(1.05); }
+    .add-btn:active { transform: scale(0.96); }
+
+    /* ── BANNER PROMO ── */
+    .promo-banner {
+      background: linear-gradient(135deg, var(--pink), var(--orange));
+      margin: 0 24px 48px;
+      border-radius: 24px;
+      padding: 32px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 32px rgba(255,95,171,0.35);
+    }
+    .promo-banner h3 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(20px, 5vw, 30px);
+      color: white;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+    }
+    .promo-banner p {
+      color: rgba(255,255,255,0.9);
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .promo-code {
+      background: white;
+      color: var(--pink);
+      font-size: 18px;
+      font-weight: 900;
+      padding: 10px 24px;
+      border-radius: 50px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: transform 0.15s;
+      white-space: nowrap;
+    }
+    .promo-code:hover { transform: scale(1.05); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    footer .footer-logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 28px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--brown);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 900;
+      font-size: 15px;
+      z-index: 999;
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      pointer-events: none;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── MODAL CARRINHO ── */
+    #cart-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    #cart-modal.open { display: flex; }
+    .cart-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+    }
+    .cart-sheet {
+      position: relative;
+      background: white;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 28px 28px 0 0;
+      padding: 28px 24px 40px;
+      max-height: 70vh;
+      overflow-y: auto;
+      z-index: 1;
+      animation: slideUp 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to   { transform: translateY(0); }
+    }
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .cart-header h3 {
+      font-family: 'Pacifico', cursive;
+      font-size: 22px;
+      color: var(--brown);
+    }
+    .cart-close {
+      background: var(--cream);
+      border: none;
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #f0e8e0;
+    }
+    .cart-item-emoji { font-size: 36px; }
+    .cart-item-name { font-weight: 900; color: var(--brown); font-size: 15px; }
+    .cart-item-price { color: var(--caramel); font-weight: 800; font-size: 14px; }
+    .cart-item-remove {
+      margin-left: auto;
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      opacity: 0.4;
+      transition: opacity 0.15s;
+    }
+    .cart-item-remove:hover { opacity: 1; }
+    .cart-empty {
+      text-align: center;
+      padding: 32px;
+      color: #bbb;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0 0;
+      font-weight: 900;
+      font-size: 18px;
+      color: var(--brown);
+    }
+    .checkout-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--pink), var(--orange));
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 16px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 16px;
+      box-shadow: 0 8px 24px rgba(255,95,171,0.4);
+      transition: transform 0.15s;
+    }
+    .checkout-btn:hover { transform: scale(1.02); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">SweetBite</div>
+  <button class="nav-cart" onclick="openCart()">
+    🛒 Carrinho <div class="cart-count" id="cart-count">0</div>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="bubble bubble-1"></div>
+  <div class="bubble bubble-2"></div>
+  <div class="bubble bubble-3"></div>
+  <div class="hero-badge">🍫 Chocolate Artesanal Português</div>
+  <h1>Sweet<span>Bite</span></h1>
+  <p>Cremoso por dentro. Irresistível por fora.</p>
+  <div class="hero-stars">⭐⭐⭐⭐⭐ &nbsp;<span style="color:rgba(255,255,255,0.8);font-size:14px;font-weight:800;">+2.400 clientes satisfeitos</span></div>
+</section>
+
+<!-- PRODUTOS -->
+<div class="section-title">
+  <h2>Os nossos chocolates</h2>
+  <p>Feitos com amor, cacau 100% natural e muito sabor 🤎</p>
+</div>
+
+<div class="products-grid">
+
+  <div class="product-card" style="animation-delay:0.1s">
+    <div class="product-img product-img-choc">
+      <img src="./chocolate.png" alt="Chocolate Cremoso">
+      <div class="product-tag novo">✨ Novo</div>
+    </div>
+    <div class="product-info">
+      <div class="product-name">Cremoso Original</div>
+      <div class="product-desc">O clássico SweetBite. Chocolate de leite cremoso com toque de baunilha.</div>
+      <div class="product-footer">
+        <div class="product-price">2,49€ <span>3,20€</span></div>
+        <button class="add-btn" onclick="addToCart('Cremoso Original', 2.49)">+ Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card" style="animation-delay:0.2s">
+    <div class="product-img" style="background:linear-gradient(135deg,#1a0a00,#3d1500)">
+      <div style="font-size:72px">🍫</div>
+      <div class="product-tag popular">🔥 Popular</div>
+    </div>
+    <div class="product-info">
+      <div class="product-name">Extra Dark</div>
+      <div class="product-desc">Chocolate negro 70% cacau. Intenso, sofisticado e com zero açúcar adicionado.</div>
+      <div class="product-footer">
+        <div class="product-price">2,99€</div>
+        <button class="add-btn" onclick="addToCart('Extra Dark', 2.99)">+ Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card" style="animation-delay:0.3s">
+    <div class="product-img" style="background:linear-gradient(135deg,#4a1a2a,#8B3A5A)">
+      <div style="font-size:72px">🍓</div>
+      <div class="product-tag novo">✨ Novo</div>
+    </div>
+    <div class="product-info">
+      <div class="product-name">Morango & Nata</div>
+      <div class="product-desc">Chocolate branco com pedaços de morango liofilizado. Uma explosão de sabor!</div>
+      <div class="product-footer">
+        <div class="product-price">2,79€</div>
+        <button class="add-btn" onclick="addToCart('Morango & Nata', 2.79)">+ Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card" style="animation-delay:0.4s">
+    <div class="product-img" style="background:linear-gradient(135deg,#2a1f00,#5a4400)">
+      <div style="font-size:72px">🥜</div>
+      <div class="product-tag popular">🔥 Popular</div>
+    </div>
+    <div class="product-info">
+      <div class="product-name">Amendoim Crocante</div>
+      <div class="product-desc">Chocolate de leite recheado com pasta de amendoim e amendoins tostados.</div>
+      <div class="product-footer">
+        <div class="product-price">2,89€</div>
+        <button class="add-btn" onclick="addToCart('Amendoim Crocante', 2.89)">+ Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card" style="animation-delay:0.5s">
+    <div class="product-img" style="background:linear-gradient(135deg,#0a2a1a,#1a5a3a)">
+      <div style="font-size:72px">🌿</div>
+    </div>
+    <div class="product-info">
+      <div class="product-name">Menta Fresca</div>
+      <div class="product-desc">Chocolate negro com recheio de menta. Refrescante e elegante.</div>
+      <div class="product-footer">
+        <div class="product-price">2,69€</div>
+        <button class="add-btn" onclick="addToCart('Menta Fresca', 2.69)">+ Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card" style="animation-delay:0.6s">
+    <div class="product-img" style="background:linear-gradient(135deg,#2a1500,#6b3a00)">
+      <div style="font-size:72px">🎁</div>
+      <div class="product-tag oferta">🎁 Oferta</div>
+    </div>
+    <div class="product-info">
+      <div class="product-name">Caixa Presente</div>
+      <div class="product-desc">Caixa com 6 tabletes sortidas. O presente perfeito para os amantes de chocolate.</div>
+      <div class="product-footer">
+        <div class="product-price">13,90€ <span>18,00€</span></div>
+        <button class="add-btn" onclick="addToCart('Caixa Presente (6un)', 13.90)">+ Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BANNER PROMO -->
+<div class="promo-banner">
+  <div>
+    <h3>🎉 Desconto de boas-vindas!</h3>
+    <p>Usa o código na primeira compra e poupa 15%</p>
+  </div>
+  <div class="promo-code" onclick="copyCode()">SWEET15</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SweetBite</div>
+  <p>🍫 Chocolate artesanal português desde 2020</p>
+  <p style="margin-top:8px">📦 Envio gratuito a partir de 20€ &nbsp;•&nbsp; 🔒 Pagamento seguro</p>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">🛒 Produto adicionado!</div>
+
+<!-- MODAL CARRINHO -->
+<div id="cart-modal">
+  <div class="cart-backdrop" onclick="closeCart()"></div>
+  <div class="cart-sheet">
+    <div class="cart-header">
+      <h3>🛒 O teu carrinho</h3>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cart-items"></div>
+    <div id="cart-footer" style="display:none">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total-price">0,00€</span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">💳 Finalizar compra</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let cart = [];
+
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    updateCartCount();
+    showToast(`🍫 ${name} adicionado!`);
+  }
+
+  function updateCartCount() {
+    document.getElementById("cart-count").textContent = cart.length;
+  }
+
+  function openCart() {
+    const modal = document.getElementById("cart-modal");
+    const itemsEl = document.getElementById("cart-items");
+    const footerEl = document.getElementById("cart-footer");
+    modal.classList.add("open");
+
+    if (cart.length === 0) {
+      itemsEl.innerHTML = '<div class="cart-empty">😔 O teu carrinho está vazio.<br>Adiciona alguns chocolates!</div>';
+      footerEl.style.display = "none";
+    } else {
+      itemsEl.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+          <div class="cart-item-emoji">🍫</div>
+          <div>
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">${item.price.toFixed(2).replace(".", ",")}€</div>
+          </div>
+          <button class="cart-item-remove" onclick="removeItem(${i})">🗑</button>
+        </div>
+      `).join("");
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      document.getElementById("cart-total-price").textContent = total.toFixed(2).replace(".", ",") + "€";
+      footerEl.style.display = "block";
+    }
+  }
+
+  function removeItem(i) {
+    cart.splice(i, 1);
+    updateCartCount();
+    openCart();
+  }
+
+  function closeCart() {
+    document.getElementById("cart-modal").classList.remove("open");
+  }
+
+  function checkout() {
+    closeCart();
+    cart = [];
+    updateCartCount();
+    showToast("🎉 Compra efetuada com sucesso!");
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2500);
+  }
+
+  function copyCode() {
+    navigator.clipboard.writeText("SWEET15").catch(() => {});
+    showToast("✅ Código SWEET15 copiado!");
+  }
+</script>
+
+</body>
+</html>
