@@ -7,14 +7,12 @@
 
   <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Pacifico&display=swap" rel="stylesheet">
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { overflow: hidden; background: #000; font-family: 'Nunito', sans-serif; }
 
-    /* ── Overlay UI (por cima da câmara) ── */
     #ui-overlay {
       position: fixed;
       inset: 0;
@@ -22,7 +20,6 @@
       z-index: 100;
     }
 
-    /* Scanning hint */
     #scan-hint {
       position: absolute;
       bottom: 40px;
@@ -53,7 +50,6 @@
       50% { transform: scale(1.5); opacity:0.5; }
     }
 
-    /* Promo panel (aparece quando detecta) */
     #promo-panel {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
@@ -70,7 +66,6 @@
       pointer-events: all;
     }
 
-    /* Confetti canvas */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -78,7 +73,6 @@
       pointer-events: none;
     }
 
-    /* Badge "NOVO" */
     .badge-novo {
       background: linear-gradient(135deg, #FF5FAB, #FF8C42);
       color: white;
@@ -98,14 +92,11 @@
       to   { transform: scale(1) rotate(0deg);   opacity:1; }
     }
 
-    /* Título principal */
     .promo-title {
       font-family: 'Pacifico', cursive;
       font-size: clamp(28px, 8vw, 52px);
       color: #fff;
-      text-shadow:
-        3px 3px 0 #FF5FAB,
-        6px 6px 0 rgba(0,0,0,0.2);
+      text-shadow: 3px 3px 0 #FF5FAB, 6px 6px 0 rgba(0,0,0,0.2);
       text-align: center;
       line-height: 1.1;
       animation: titleSlide 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
@@ -129,7 +120,6 @@
       opacity: 0;
     }
 
-    /* Stars rating */
     .stars {
       font-size: 22px;
       margin-top: 12px;
@@ -138,7 +128,6 @@
       opacity: 0;
     }
 
-    /* Feature pills */
     .pills {
       display: flex;
       gap: 8px;
@@ -163,7 +152,6 @@
       gap: 5px;
     }
 
-    /* CTA Button */
     .cta-btn {
       margin-top: 20px;
       background: linear-gradient(135deg, #FF5FAB 0%, #FF8C42 100%);
@@ -182,6 +170,8 @@
       opacity: 0;
       transition: transform 0.15s, box-shadow 0.15s;
       pointer-events: all;
+      text-decoration: none;
+      display: inline-block;
     }
     .cta-btn:active {
       transform: scale(0.96);
@@ -192,7 +182,6 @@
       to   { transform: scale(1);   opacity:1; }
     }
 
-    /* Floating emojis */
     .floaty {
       position: absolute;
       font-size: 28px;
@@ -201,7 +190,7 @@
       pointer-events: none;
     }
     @keyframes floatUp {
-      0%   { transform: translateY(0)   rotate(0deg);   opacity: 0; }
+      0%   { transform: translateY(0) rotate(0deg);     opacity: 0; }
       10%  { opacity: 1; }
       90%  { opacity: 1; }
       100% { transform: translateY(-80vh) rotate(360deg); opacity: 0; }
@@ -212,9 +201,7 @@
 
 <canvas id="confetti-canvas"></canvas>
 
-<!-- UI overlay (fora do A-Frame) -->
 <div id="ui-overlay">
-
   <div id="scan-hint">
     <div class="pulse"></div>
     Aponta para a embalagem SweetBite
@@ -224,23 +211,18 @@
     <div class="badge-novo">✨ Novo sabor</div>
     <div class="promo-title">SweetBite</div>
     <div class="promo-sub">🍫 Chocolate Cremoso • 100% Sabor</div>
-
     <div class="stars">⭐⭐⭐⭐⭐ <span style="color:#fff;font-size:14px;margin-left:4px;">4.9 / 5</span></div>
-
     <div class="pills">
       <div class="pill">🌱 Sem conservantes</div>
       <div class="pill">🍦 Cremoso</div>
       <div class="pill">🎁 Oferta ideal</div>
     </div>
-
-    <button class="cta-btn" onclick="window.open('https://sweetbite.pt','_blank')">
+    <a class="cta-btn" href="https://www.sweetbite.pt/loja/chocolate-cremoso" target="_blank">
       🛒 Comprar agora
-    </button>
+    </a>
   </div>
-
 </div>
 
-<!-- A-Frame scene (câmara AR) -->
 <a-scene
   mindar-image="imageTargetSrc: ./targets.mind; autoStart: true; uiLoading: yes; uiScanning: yes; uiError: yes;"
   color-space="sRGB"
@@ -255,44 +237,84 @@
   <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
   <a-entity mindar-image-target="targetIndex: 0" id="target">
-
-    <!-- Halo de brilho -->
-    <a-plane
-      position="0 0 -0.003"
-      width="1.3" height="0.75"
-      color="#FF5FAB"
-      opacity="0.0"
-      shader="flat"
-      id="halo"
-    >
+    <a-plane position="0 0 -0.003" width="1.3" height="0.75"
+      color="#FF5FAB" opacity="0.0" shader="flat">
       <a-animation attribute="opacity" from="0.0" to="0.25" direction="alternate"
         dur="900" repeat="indefinite" easing="ease-in-out-sine"></a-animation>
     </a-plane>
-
-    <!-- Imagem da embalagem com animação de entrada -->
-    <a-plane
-      src="#chocolate"
-      position="0 0 0"
-      width="1" height="0.55"
-      transparent="true"
-      shader="flat"
-      id="choc-plane"
-    >
+    <a-plane src="#chocolate" position="0 0 0" width="1" height="0.55"
+      transparent="true" shader="flat">
       <a-animation attribute="scale" from="0.5 0.5 0.5" to="1 1 1"
         dur="600" easing="ease-out-elastic" fill="forwards"></a-animation>
     </a-plane>
-
-    <!-- Partículas coloridas -->
     <a-entity id="ar-particles"></a-entity>
-
   </a-entity>
 </a-scene>
 
 <script>
+// ── Som de confetti gerado por Web Audio API ─────────────
+function playConfettiSound() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioContext();
+
+    // Série de "pop" rápidos a subir — som de festa/confetti
+    const pops = [0, 80, 160, 220, 300, 360, 420];
+    pops.forEach((delay, i) => {
+      setTimeout(() => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        // Frequência a subir progressivamente
+        osc.frequency.setValueAtTime(400 + i * 120, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(800 + i * 100, ctx.currentTime + 0.08);
+        osc.type = "sine";
+
+        gain.gain.setValueAtTime(0.35, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.12);
+      }, delay);
+    });
+
+    // Ruído branco curto (whoosh de confetti a voar)
+    setTimeout(() => {
+      const bufferSize = ctx.sampleRate * 0.3;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 2000;
+      filter.Q.value = 0.8;
+
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.setValueAtTime(0.18, ctx.currentTime);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+
+      noise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(ctx.destination);
+      noise.start();
+    }, 100);
+
+  } catch (e) {
+    console.log("Audio não disponível:", e);
+  }
+}
+
 // ── Confetti Engine ──────────────────────────────────────
 const canvas = document.getElementById("confetti-canvas");
-const ctx = canvas.getContext("2d");
-let confettiActive = false;
+const ctx2d = canvas.getContext("2d");
 let confettiPieces = [];
 
 function resizeCanvas() {
@@ -322,22 +344,21 @@ function spawnConfetti() {
 }
 
 function drawConfetti() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx2d.clearRect(0, 0, canvas.width, canvas.height);
   confettiPieces = confettiPieces.filter(p => p.alpha > 0.05);
   confettiPieces.forEach(p => {
     p.x += p.vx;
     p.y += p.vy;
     p.rot += p.vr;
-    p.vy += 0.08; // gravity
+    p.vy += 0.08;
     if (p.y > canvas.height * 0.7) p.alpha -= 0.02;
-
-    ctx.save();
-    ctx.globalAlpha = p.alpha;
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.rot);
-    ctx.fillStyle = p.color;
-    ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
-    ctx.restore();
+    ctx2d.save();
+    ctx2d.globalAlpha = p.alpha;
+    ctx2d.translate(p.x, p.y);
+    ctx2d.rotate(p.rot);
+    ctx2d.fillStyle = p.color;
+    ctx2d.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+    ctx2d.restore();
   });
   requestAnimationFrame(drawConfetti);
 }
@@ -360,7 +381,7 @@ function spawnFloaties() {
   }
 }
 
-// ── AR Particles (A-Frame) ────────────────────────────────
+// ── AR Particles ─────────────────────────────────────────
 window.addEventListener("load", () => {
   const container = document.getElementById("ar-particles");
   for (let i = 0; i < 25; i++) {
@@ -407,6 +428,7 @@ sceneEl.addEventListener("loaded", () => {
 
     if (firstDetect) {
       firstDetect = false;
+      playConfettiSound(); // 🔊 Som de festa!
       spawnConfetti();
       spawnFloaties();
       setTimeout(spawnFloaties, 1500);
